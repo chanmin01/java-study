@@ -1,0 +1,69 @@
+[문제]
+아래 조건에 맞게 Library(도서관) 클래스를 작성하라.
+
+[조건]
+
+■ Book 클래스
+- 인스턴스 변수: String title, String author, int price
+- 클래스 변수: int totalBooks (생성된 책 수)
+
+- 생성자 1: 매개변수 없음 → title="제목없음", author="작자미상", price=0
+- 생성자 2: title만 받음 → author="작자미상", price=0
+- 생성자 3: title, author, price 모두 받아서 초기화
+  → 생성자 1, 2는 반드시 this()로 생성자 3 호출
+
+- 복사 생성자: Book 객체를 받아서 동일한 상태의 새 객체 생성
+
+- 인스턴스 생성마다 totalBooks 1 증가 (초기화 블록 사용)
+
+- printInfo() 메서드:
+  "[제목: 자바의정석 | 저자: 남궁성 | 가격: 30000원]" 형식 출력
+
+
+■ Library 클래스
+- 인스턴스 변수: String name, Book[] books (최대 5권), int bookCount
+- 생성자: name만 받음 → books = new Book[5], bookCount = 0
+
+- addBook(Book b) 메서드
+  → 자리가 없으면 "도서관이 가득 찼습니다." 출력
+  → 자리 있으면 추가
+
+- addBook(String title, String... authors) 메서드 (가변인자 활용)
+  → authors 중 첫 번째 값을 author로 사용
+  → authors가 없으면 author = "작자미상"
+  → price = 0으로 Book 생성해서 추가
+
+- getTotalPrice() 메서드: 보유 책 전체 가격 합계 반환 (int)
+
+- printAll() 메서드:
+  → 도서관 이름 출력: "=== 한빛 도서관 ==="
+  → 보유한 모든 책의 printInfo() 호출
+  → 마지막에 "총 장서 가격: 00000원" 출력
+
+
+[main에서 실행]
+Library lib = new Library("한빛");
+
+lib.addBook(new Book());
+lib.addBook(new Book("자바의정석"));
+lib.addBook(new Book("클린코드", "로버트 마틴", 33000));
+
+Book original = new Book("파이썬", "귀도", 20000);
+Book copy = new Book(original);    // 복사 생성자
+original.price = 99999;            // 원본 변경해도 copy는 그대로인지 확인
+
+lib.addBook(copy);
+lib.addBook("스프링", "김영한");   // 가변인자 메서드
+
+lib.printAll();
+System.out.println("총 생성된 책 수: " + Book.totalBooks);
+
+[예상 출력]
+=== 한빛 도서관 ===
+[제목: 제목없음 | 저자: 작자미상 | 가격: 0원]
+[제목: 자바의정석 | 저자: 작자미상 | 가격: 0원]
+[제목: 클린코드 | 저자: 로버트 마틴 | 가격: 33000원]
+[제목: 파이썬 | 저자: 귀도 | 가격: 20000원]
+[제목: 스프링 | 저자: 김영한 | 가격: 0원]
+총 장서 가격: 53000원
+총 생성된 책 수: 6
